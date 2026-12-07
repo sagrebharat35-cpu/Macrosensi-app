@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Free Fire Sensitivity</title>
+</head>
+<body>
+    <h1>Free Fire Sensitivity Settings</h1>
+    
+    <label>General Sensitivity:</label><br>
+    <input type="number" id="gen"><br><br>
+    
+    <label>Red Dot Sensitivity:</label><br>
+    <input type="number" id="red"><br><br>
+    
+    <button onclick="saveSettings()">Save Settings</button>
+
+    <script>
+        function saveSettings() {
+            var gen = document.getElementById('gen').value;
+            var red = document.getElementById('red').value;
+            localStorage.setItem('general', gen);
+            localStorage.setItem('redDot', red);
+            alert('Settings Saved!');
+        }
+
+        window.onload = function() {
+            if(localStorage.getItem('general')) {
+                document.getElementById('gen').value = localStorage.getItem('general');
+            }
+            if(localStorage.getItem('redDot')) {
+                document.getElementById('red').value = localStorage.getItem('redDot');
+            }
+        };
+    </script>
+</body>
+</html>
+
+
+
